@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { cn } from "./lib/utils";
+import Provider from "../components/provider";
+import { Toaster } from "sonner"; // ✅ ADD THIS
+import { NavbarContextProvider } from "@/components/navbarcontext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,16 +23,26 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html lang="en">
+    <html lang="en" className="light" suppressHydrationWarning>
+      <NavbarContextProvider>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={cn(
+          "min-h-screen font-sans antialiased grainy",
+          geistSans.variable,
+          geistMono.variable
+        )}
       >
-        {children}
+        {/* Providers (tRPC / React Query / etc.) */}
+        <Provider>{children}</Provider>
+
+        {/* ✅ Sonner Toast Mount */}
+        <Toaster richColors position="top-right" />
       </body>
+      </NavbarContextProvider>
     </html>
   );
 }

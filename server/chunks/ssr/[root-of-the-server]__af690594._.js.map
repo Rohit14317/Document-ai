@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 24, "column": 0}, "map": {"version":3,"sources":["file:///D:/Next%20js%20project/document-chat-box/app/dashboard/page.tsx"],"sourcesContent":["import { redirect } from \"next/navigation\";\r\nimport { getKindeServerSession } from \"@kinde-oss/kinde-auth-nextjs/server\";\r\n\r\nexport default async function DashboardPage() {\r\n  const { getUser } = getKindeServerSession();\r\n  const user = await getUser();\r\n\r\n  if (!user || !user.id) \r\n    redirect(\"/auth-callback?orgin=dashboard\");\r\n    const dbUser = await db.user.findFirst({\r\n    where: { kindeId: user.id }\r\n    })\r\n  \r\n\r\n  return <div>Welcome {user.email}</div>;\r\n}\r\n"],"names":[],"mappings":";;;;;AAAA;AAAA;AACA;AAAA;;;;AAEe,eAAe;IAC5B,MAAM,EAAE,OAAO,EAAE,GAAG,IAAA,+QAAqB;IACzC,MAAM,OAAO,MAAM;IAEnB,IAAI,CAAC,QAAQ,CAAC,KAAK,EAAE,EACnB,IAAA,iMAAQ,EAAC;IACT,MAAM,SAAS,MAAM,GAAG,IAAI,CAAC,SAAS,CAAC;QACvC,OAAO;YAAE,SAAS,KAAK,EAAE;QAAC;IAC1B;IAGF,qBAAO,8OAAC;;YAAI;YAAS,KAAK,KAAK;;;;;;;AACjC"}}]
+}

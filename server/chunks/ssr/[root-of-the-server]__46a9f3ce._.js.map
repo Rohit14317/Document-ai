@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 24, "column": 0}, "map": {"version":3,"sources":["file:///D:/Next%20js%20project/document-chat-box/app/dashboard/%5Bfileid%5D/page.tsx"],"sourcesContent":["import { getKindeServerSession } from \"@kinde-oss/kinde-auth-nextjs/server\";\r\nimport { redirect } from \"next/navigation\";\r\n\r\n\r\ninterface PageProps {\r\n    params: Promise<{ fileid: string }>;\r\n  }\r\n  \r\n  const Page = async ({ params }: PageProps) => {\r\n    const { fileid } = await params; // ✅ unwrap the Promise\r\n  \r\n    const {getUser} = getKindeServerSession();\r\n    const user = await getUser();\r\n    if (!user || !user.id) {\r\n      redirect(`/auth-callback?origin=/dashboard/${fileid}`);\r\n\r\n    }\r\n  };\r\n  \r\n  export default Page;\r\n  "],"names":[],"mappings":";;;;AAAA;AAAA;AACA;AAAA;;;AAOE,MAAM,OAAO,OAAO,EAAE,MAAM,EAAa;IACvC,MAAM,EAAE,MAAM,EAAE,GAAG,MAAM,QAAQ,uBAAuB;IAExD,MAAM,EAAC,OAAO,EAAC,GAAG,IAAA,+QAAqB;IACvC,MAAM,OAAO,MAAM;IACnB,IAAI,CAAC,QAAQ,CAAC,KAAK,EAAE,EAAE;QACrB,IAAA,iMAAQ,EAAC,CAAC,iCAAiC,EAAE,QAAQ;IAEvD;AACF;uCAEe"}}]
+}

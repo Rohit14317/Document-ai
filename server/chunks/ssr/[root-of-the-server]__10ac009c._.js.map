@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 18, "column": 0}, "map": {"version":3,"sources":["file:///D:/Next%20js%20project/document-chat-box/app/dashboard/%5Bfileid%5D/page.tsx"],"sourcesContent":["interface PageProps {\r\n    params: Promise<{ fileid: string }>;\r\n  }\r\n  \r\n  const Page = async ({ params }: PageProps) => {\r\n    const { fileid } = await params; // ✅ unwrap the Promise\r\n  \r\n    const getUser = kin\r\n  };\r\n  \r\n  export default Page;\r\n  "],"names":[],"mappings":";;;;AAIE,MAAM,OAAO,OAAO,EAAE,MAAM,EAAa;IACvC,MAAM,EAAE,MAAM,EAAE,GAAG,MAAM,QAAQ,uBAAuB;IAExD,MAAM,UAAU;AAClB;uCAEe"}}]
+}

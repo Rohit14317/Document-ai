@@ -1,0 +1,150 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider     = "mysql"
+  url          = env("DATABASE_URL")
+  relationMode = "prisma"
+}
+
+model File {
+  id           String       @id @default(cuid())
+  name         String
+  uploadStatus UploadStatus @default(PENDING)
+  url          String
+  key          String       @unique
+  userId       String?
+
+  metadata     Json?        // ✅ ADD THIS
+
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  messages      Message[]
+  chunks        DocumentChunk[]
+  sections      Section[]
+  KnowledgeNode KnowledgeNode[]
+
+  @@index([userId])
+}
+
+
+model DocumentChunk {
+  id String @id @default(cuid())
+
+  fileId  String
+  fileKey String
+  file    File   @relation(fields: [fileId], references: [id], onDelete: Cascade)
+
+  parentId String?
+  parent   DocumentChunk?  @relation("ParentChild", fields: [parentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  children DocumentChunk[] @relation("ParentChild")
+
+  page    Int
+  section String?
+
+  content String  @db.Text
+  summary String? @db.Text
+
+  topicsJson Json?
+
+  vectorId   String?
+  vectorType String?
+
+  // store enrichment id as plain string to avoid cyclic FK constraints
+  enrichmentId String?
+
+  partIndex  Int  @default(0)
+  partsTotal Int?
+
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  ChunkEnrichment ChunkEnrichment?
+
+  @@index([fileId])
+  @@index([fileKey])
+  @@index([fileKey, page])
+  @@index([fileKey, section])
+  @@index([parentId])
+}
+
+model ChunkEnrichment {
+  id String @id @default(cuid())
+
+  chunkId String        @unique
+  chunk   DocumentChunk @relation(fields: [chunkId], references: [id], onDelete: Cascade)
+
+  tldr          String? @db.Text
+  keyPoints     String? @db.Text
+  examQuestions String? @db.Text
+  confidence    Float?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Section {
+  id String @id @default(cuid())
+
+  fileId String
+  file   File   @relation(fields: [fileId], references: [id], onDelete: Cascade)
+
+  title String
+  pages Json
+  text  String @db.Text
+
+  vectorId   String?
+  topicsJson Json?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([fileId])
+  @@index([title])
+}
+
+model KnowledgeNode {
+  id        String   @id @default(cuid())
+  fileId    String
+  label     String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  file File @relation(fields: [fileId], references: [id], onDelete: Cascade)
+
+  @@index([fileId])
+  @@index([label])
+}
+
+model Message {
+  id            String   @id @default(cuid())
+  text          String   @db.Text
+  isUserMessage Boolean
+  userId        String?
+  fileId        String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  file File? @relation(fields: [fileId], references: [id], onDelete: Cascade)
+
+  @@index([fileId])
+  @@index([userId])
+}
+
+model User {
+  id                        String    @id @default(cuid())
+  email                     String    @unique
+  stripe_customer_id        String?   @unique
+  stripe_subscription_id    String?   @unique
+  stripe_price_id           String?
+  stripe_current_period_end DateTime?
+}
+
+enum UploadStatus {
+  PENDING
+  PROCESSING
+  FAILED
+  SUCCESS
+}

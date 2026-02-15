@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 10, "column": 0}, "map": {"version":3,"sources":["file:///D:/Next%20js%20project/document-chat-box/app/components/Navbar.tsx"],"sourcesContent":["\"use client\";\r\n\r\nimport Link from \"next/link\";\r\nimport MaxWidthWrapper from \"./MaxWidthWrapper\";\r\nimport { buttonVariants } from \"../ui/button\";\r\nimport { LoginLink, RegisterLink } from \"@kinde-oss/kinde-auth-nextjs\";\r\nimport { ArrowRight } from \"lucide-react\";\r\nimport { cn } from \"../lib/utils\";\r\nimport { Menu } from \"lucide-react\";\r\nimport SideMenu from \"./SideMenu\";\r\nimport { useState } from \"react\";\r\n\r\n\r\n\r\nconst Navbar = () => {\r\n    const [open, setOpen] = useState(false);\r\n  return (\r\n    <></>\r\n   \r\n  );\r\n};\r\n\r\nexport default Navbar;\r\n"],"names":[],"mappings":";;;;;AAUA;AAVA;;;AAcA,MAAM,SAAS;IACX,MAAM,CAAC,MAAM,QAAQ,GAAG,IAAA,iNAAQ,EAAC;IACnC,qBACE;AAGJ;uCAEe"}}]
+}

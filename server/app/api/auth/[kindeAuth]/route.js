@@ -1,0 +1,13 @@
+var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/auth/[kindeAuth]/route.js")
+R.c("server/chunks/node_modules_d935b4a9._.js")
+R.c("server/chunks/node_modules_next_b92046e3._.js")
+R.c("server/chunks/node_modules_@kinde-oss_kinde-auth-nextjs_dist_ef422bef._.js")
+R.c("server/chunks/node_modules_@kinde-oss_kinde-typescript-sdk_dist_models_d7e9da0d._.js")
+R.c("server/chunks/node_modules_@kinde-oss_kinde-typescript-sdk_dist_apis_b67939dd._.js")
+R.c("server/chunks/node_modules_@kinde-oss_kinde-typescript-sdk_dist_sdk_bd0339af._.js")
+R.c("server/chunks/node_modules_@kinde-oss_kinde-typescript-sdk_dist_04d5ec75._.js")
+R.c("server/chunks/node_modules_fe531bd5._.js")
+R.c("server/chunks/[root-of-the-server]__53225c7e._.js")
+R.c("server/chunks/_next-internal_server_app_api_auth_[kindeAuth]_route_actions_9939fea1.js")
+R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/app/api/auth/[kindeAuth]/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)")
+module.exports=R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/app/api/auth/[kindeAuth]/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)").exports
